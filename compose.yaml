@@ -9,4 +9,25 @@ services:
       FLOCI_DEFAULT_REGION: eu-central-1
       FLOCI_TLS_ENABLED: "true"
       FLOCI_SERVICES_IOT_MQTT_AUTO_START: "true"
-      FLOCI_STORAGE_MODE: "memory"
+      FLOCI_STORAGE_MODE: "hybrid"
+      FLOCI_STORAGE_PERSISTENT_PATH: /var/lib/floci
+    volumes:
+      - flocidata:/var/lib/floci
+
+  influxdb:
+    image: influxdb:2.7
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: admin12345
+      DOCKER_INFLUXDB_INIT_ORG: telemetry-ingest
+      DOCKER_INFLUXDB_INIT_BUCKET: telemetry
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: telemetry-ingest-local-token
+    volumes:
+      - influxdata:/var/lib/influxdb2
+
+volumes:
+  influxdata:
+  flocidata:

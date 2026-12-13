@@ -8,6 +8,8 @@ version = "0.1.0"
 description = "AWS IoT Core to Timestream telemetry ingestion spike with simulator, query API and Grafana dashboard."
 requires-python = ">=3.14,<3.15"
 dependencies = [
+    "boto3>=1.44.23",
+    "httpx>=0.29.0",
     "paho-mqtt>=2.2.0",
 ]
 
@@ -15,6 +17,7 @@ dependencies = [
 dev = [
   "pytest>=8.3",
   "ruff>=0.8",
+  "ty>=1.4.0",
 ]
 
 [tool.ruff]
@@ -29,3 +32,11 @@ testpaths = ["tests"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["telemetry_ingest"]
+
+[tool.ty.environment]
+python-version = "3.14"
+
+[tool.ty.rules]
+disjoint-cast = "error"
+redundant-cast = "error"
+ambiguous-protocol-member = "error"

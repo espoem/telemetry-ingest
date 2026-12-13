@@ -16,6 +16,10 @@ steps {
         check = "mise exec -- uv run ruff format --check {{ files }}"
     }
 
+    ["ty"] {
+        check = "mise exec -- uv run ty check telemetry_ingest tests"
+    }
+
     ["pytest"] {
         check = "mise exec -- uv run pytest -q"
     }
