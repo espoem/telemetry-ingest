@@ -1,0 +1,5 @@
+[tools]
+python = "3.14"
+hk = "2.13.0"
+uv = "latest"
+docker-compose = "5.7.0"

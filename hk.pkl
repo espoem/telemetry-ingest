@@ -1,0 +1,22 @@
+amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+
+steps {
+    ["check_merge_conflict"] = Builtins.check_merge_conflict
+    ["check_added_large_files"] = Builtins.check_added_large_files
+    ["check_case_conflict"] = Builtins.check_case_conflict
+
+    ["ruff-check"] {
+        glob = "**/*.py"
+        check = "mise exec -- uv run ruff check {{ files }}"
+    }
+
+    ["ruff-format"] {
+        glob = "**/*.py"
+        check = "mise exec -- uv run ruff format --check {{ files }}"
+    }
+
+    ["pytest"] {
+        check = "mise exec -- uv run pytest -q"
+    }
+}
