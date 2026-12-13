@@ -1,0 +1,18 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": ["iot:Connect"],
+      "Resource": ["arn:aws:iot:eu-central-1:000000000000:client/telemetry-ingest-device-1"]
+    },
+    {
+      "Effect": "Allow",
+      "Action": ["iot:Publish", "iot:Subscribe", "iot:Receive"],
+      "Resource": [
+        "arn:aws:iot:eu-central-1:000000000000:topic/devices/telemetry-ingest-device-1/telemetry",
+        "arn:aws:iot:eu-central-1:000000000000:topicfilter/devices/telemetry-ingest-device-1/telemetry"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+services:
+  floci:
+    image: floci/floci:2.6.0
+    ports:
+      - "4566:4566"
+      - "1883:1883"
+      - "8883:8883"
+    environment:
+      FLOCI_DEFAULT_REGION: eu-central-1
+      FLOCI_TLS_ENABLED: "true"
+      FLOCI_SERVICES_IOT_MQTT_AUTO_START: "true"
+      FLOCI_STORAGE_MODE: "memory"
