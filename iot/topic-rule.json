@@ -1,0 +1,15 @@
+{
+  "sql": "SELECT * FROM 'devices/telemetry-ingest-device-1/telemetry'",
+  "description": "Route device telemetry readings to the local SQS queue",
+  "actions": [
+    {
+      "sqs": {
+        "queueUrl": "https://localhost:4566/000000000000/telemetry-ingest-readings",
+        "useBase64": false,
+        "roleArn": "arn:aws:iam::000000000000:role/telemetry-ingest-rule-role"
+      }
+    }
+  ],
+  "ruleDisabled": false,
+  "awsIotSqlVersion": "2016-03-23"
+}
