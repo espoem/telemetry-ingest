@@ -7,7 +7,9 @@ name = "telemetry-ingest"
 version = "0.1.0"
 description = "AWS IoT Core to Timestream telemetry ingestion spike with simulator, query API and Grafana dashboard."
 requires-python = ">=3.14,<3.15"
-dependencies = []
+dependencies = [
+    "paho-mqtt>=2.2.0",
+]
 
 [dependency-groups]
 dev = [
