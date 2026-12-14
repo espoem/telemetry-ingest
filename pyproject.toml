@@ -9,8 +9,10 @@ description = "AWS IoT Core to Timestream telemetry ingestion spike with simulat
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "boto3>=1.44.23",
+    "fastapi[standard]>=0.168.0",
     "httpx>=0.29.0",
     "paho-mqtt>=2.2.0",
+    "polars>=2.2.0",
 ]
 
 [dependency-groups]
