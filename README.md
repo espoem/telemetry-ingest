@@ -86,6 +86,12 @@ As every component runs locally in containers, running this demo costs nothing b
 
 If the same shape were recreated on AWS at demo volume, one reading every 10 seconds is roughly 259,000 messages per month. Per-message charges for IoT Core messaging and SQS requests stay very small at that volume. The real cost drivers would be always-on managed components such as ingestion endpoints, time-series storage and query charges, and dashboard hosting, not the messages themselves. Before provisioning any real resources, create a small budget alarm, for example USD 5 per month, and delete the resources after the spike. See `docs/aws-sandbox.md`.
 
+## Documentation
+
+- [Architecture](docs/architecture.md) covers the pipeline and deployment diagrams, the components and the data flow.
+- [Runbook](docs/runbook.md) covers seeding and verifying the pipeline, queue inspection, the dead-letter path and troubleshooting.
+- [AWS sandbox](docs/aws-sandbox.md) records the local emulation setup, the variant B boundary and cleanup.
+
 ## Checks
 
     mise exec -- uv run ruff check telemetry_ingest tests
