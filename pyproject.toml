@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "telemetry-ingest"
 version = "0.1.0"
-description = "AWS IoT Core to Timestream telemetry ingestion spike with simulator, query API and Grafana dashboard."
+description = "Local telemetry ingestion demo: MQTT simulator via Floci IoT Core and SQS to InfluxDB, with FastAPI query API, Polars summary and Grafana dashboard."
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "boto3>=1.44.23",

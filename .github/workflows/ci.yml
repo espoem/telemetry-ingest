@@ -1,0 +1,27 @@
+name: CI
+
+on:
+    push:
+    pull_request:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.ref }}
+
+jobs:
+    ci:
+        name: CI
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - uses: jdx/mise-action@v5
+            - run: mise exec -- uv sync --locked --python-preference system
+            - run: mise exec -- uv run ruff check telemetry_ingest tests
+            - run: mise exec -- uv run ruff format --check telemetry_ingest tests
+            - run: mise exec -- uv run ty check telemetry_ingest tests
+            - run: mise exec -- uv run python -m json.tool grafana/dashboards/telemetry-ingest.json > /dev/null
+            - run: docker-compose config --quiet
+            - run: mise exec -- uv run pytest -q
